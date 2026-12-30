@@ -1,0 +1,291 @@
+@font-face {
+  font-family: Marker;
+  src: url(/lagoon/fonts/permanent-marker.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Ink;
+  src: url(/lagoon/fonts/bangers.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Letter;
+  src: url(/lagoon/fonts/comic-neue.woff2);
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --gut: clamp(22px, 4.15vw, 92px);
+  --soft: color-mix(in srgb, var(--ink) 82%, var(--paper));
+  --hairline: color-mix(in srgb, var(--ink) 25%, transparent);
+  scroll-padding-top: 76px;
+}
+body {
+  font-weight: 500;
+}
+#content:focus,
+section[tabindex='-1']:focus {
+  outline: 0;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.nav {
+  height: 80px;
+  color: var(--mast);
+  gap: clamp(18px, 3vw, 50px);
+  transition: transform 0.28s var(--out);
+}
+.nav.solid {
+  background: var(--paper);
+  color: var(--ink);
+  height: 68px;
+}
+.nav nav {
+  margin-left: auto;
+  gap: clamp(18px, 3.2vw, 68px);
+}
+.nav nav a,
+.txt,
+.btn {
+  font-size: clamp(16px, 1.22vw, 21px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.nav nav a:after {
+  height: 2px;
+  border-width: 2px 0 0;
+  transition-duration: 0.22s;
+}
+.mark,
+.pause {
+  display: flex;
+  align-items: center;
+}
+.mark svg {
+  width: clamp(50px, 4vw, 70px);
+}
+.pause {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  margin-right: -11px;
+}
+.pause path:last-child,
+.pause.paused path:first-child {
+  display: none;
+}
+.pause.paused path:last-child {
+  display: block;
+}
+.pause svg {
+  width: 21px;
+}
+.lead {
+  font-size: clamp(21px, 2.05vw, 36px);
+  line-height: 1.19;
+  letter-spacing: -0.034em;
+  font-weight: 600;
+}
+.btn .arr {
+  transform: rotate(90deg);
+}
+.txt {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.29em;
+}
+.txt:hover {
+  text-decoration-thickness: 2.5px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  border-radius: 3px;
+  max-width: 620px;
+  max-height: 88svh;
+}
+dialog[open] {
+  animation: come 0.21s var(--out);
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+}
+dialog .txt {
+  font-size: 16px;
+}
+.toast {
+  border-radius: 3px;
+}
+.wrap {
+  max-width: 1590px;
+}
+.btn:focus-visible {
+  outline-color: var(--ink);
+}
+:root.quiet *,
+:root.quiet *:before,
+:root.quiet *:after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-width: 820px) {
+  :root {
+    --gut: 5vw;
+  }
+  .nav,
+  .nav.solid {
+    height: 64px;
+    gap: clamp(10px, 3.6vw, 28px);
+  }
+  .nav nav {
+    gap: clamp(13px, 4vw, 28px);
+  }
+  .nav nav a {
+    font-size: clamp(14px, 3.65vw, 18px);
+  }
+  .mark svg {
+    width: clamp(40px, 10vw, 56px);
+  }
+  .pause {
+    margin-right: -10px;
+    width: 34px;
+  }
+  .pause svg {
+    width: 18px;
+  }
+}
+@media (max-width: 370px) {
+  .nav,
+  .nav nav {
+    gap: 10px;
+  }
+  .nav nav a {
+    font-size: 13px;
+  }
+  .mark svg {
+    width: 36px;
+  }
+}
+#writing {
+  scroll-margin-top: -12px;
+}
+.nav:focus-within {
+  transition: none;
+}
+@media (forced-colors: active) {
+  .btn {
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+.sfx-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  flex-shrink: 0;
+  margin-right: clamp(-42px, -2.3vw, -14px);
+}
+.sfx-toggle[aria-pressed='true'] path:last-child,
+.sfx-toggle[aria-pressed='false'] path:nth-child(2) {
+  display: none;
+}
+@media (max-width: 820px) {
+  .sfx-toggle {
+    width: 30px;
+    margin-right: -10px;
+  }
+  .sfx-toggle svg {
+    width: 18px;
+  }
+  .nav,
+  .nav nav {
+    gap: clamp(8px, 2.7vw, 20px);
+  }
+}
+@media (max-width: 360px) {
+  .nav,
+  .nav nav {
+    gap: 6px;
+  }
+  .nav nav a {
+    font-size: 12.5px;
+  }
+  .sfx-toggle {
+    margin-right: -5px;
+  }
+}
+@media (max-width: 365px) and (max-height: 759px) {
+  .sfx-toggle {
+    width: 26px;
+  }
+  .nav nav {
+    gap: 7px;
+  }
+  .nav {
+    gap: 7px;
+  }
+}
+.sr-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:root {
+  --r: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.btn,
+.btn::before,
+.btn::after {
+  border-radius: var(--r);
+}
+.sfx-toggle,
+.nav nav a {
+  min-height: 44px;
+}
+@media (max-width: 820px) {
+  .nav .sfx-toggle,
+  .nav .pause {
+    width: 44px;
+    flex: none;
+    margin-right: 0;
+  }
+  .nav .pause {
+    margin-right: -12px;
+  }
+  #nav {
+    gap: 4px;
+  }
+  #nav nav {
+    gap: clamp(9px, 2.8vw, 22px);
+  }
+  #nav nav a {
+    display: grid;
+    align-items: center;
+  }
+}
+@media (max-width: 365px) {
+  #nav nav {
+    gap: 6px;
+  }
+  #nav {
+    gap: 0;
+    padding-inline: 12px;
+  }
+  #nav .sfx-toggle {
+    margin-left: auto;
+  }
+  #nav .mark svg {
+    width: 32px;
+  }
+}
