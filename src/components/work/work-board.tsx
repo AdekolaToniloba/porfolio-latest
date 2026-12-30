@@ -31,7 +31,7 @@ function ActionLink({ href, children, ...rest }: { href: string; children: React
       {children}
     </TransitionLink>
   ) : (
-    <a href={href} {...rest}>
+    <a href={href} target="_blank" rel="noopener" {...rest}>
       {children}
     </a>
   );
@@ -45,11 +45,18 @@ function Art({ project, inert, shots }: { project: Project; inert: boolean; shot
       {shots}
     </TransitionLink>
   ) : (
-    <a href={href} {...props}>
+    <a href={href} target="_blank" rel="noopener" {...props}>
       {shots}
     </a>
   );
 }
+
+/** Anybody's small letters are nearly as tall as its capitals, so without this the name reads as Primoo. */
+const PrimOO = () => (
+  <span>
+    P<span className="low">rim</span>OO
+  </span>
+);
 
 /** Selected work, in its two layouts. Project links stay in the document in both. */
 export function WorkBoard({ exhibits, shots }: Record<'exhibits' | 'shots', Record<ProjectId, ReactNode>>) {
@@ -95,7 +102,7 @@ export function WorkBoard({ exhibits, shots }: Record<'exhibits' | 'shots', Reco
       <div className="wrap">
         <div className="indexhead">
           <h2 className="big">Selected work</h2>
-          <a className="txt" href={site.links.github}>
+          <a className="txt" href={site.links.github} target="_blank" rel="noopener">
             GitHub <Arrow />
           </a>
         </div>
@@ -173,7 +180,7 @@ export function WorkBoard({ exhibits, shots }: Record<'exhibits' | 'shots', Reco
                     onClick={() => preview(id, true)}
                   >
                     <small>{String(i + 1).padStart(2, '0')}</small>
-                    {name}
+                    {id === 'primoo' ? <PrimOO /> : name}
                     {!expanded && <span className="sr-text"> preview</span>}
                   </button>
                 </h3>

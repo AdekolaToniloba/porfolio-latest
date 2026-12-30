@@ -89,7 +89,7 @@ export function Work() {
         primoo: (
           <LoanGallery names={LOANS.map(({ name }) => name)}>
             {LOANS.map(({ name, src, alt }) => (
-              <a key={name} className="loan" href="https://getprimoo.com/">
+              <a key={name} className="loan" href="https://getprimoo.com/" target="_blank" rel="noopener">
                 <Picture
                   src={src}
                   width={780}
@@ -103,7 +103,13 @@ export function Work() {
           </LoanGallery>
         ),
         erad: (
-          <a className="exhibit monogram" href="https://eradinvest.co/" aria-label="Visit ERAD Investment">
+          <a
+            className="exhibit monogram"
+            href="https://eradinvest.co/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Visit ERAD Investment"
+          >
             <Picture
               src="/lagoon/img/erad.webp"
               width={1440}

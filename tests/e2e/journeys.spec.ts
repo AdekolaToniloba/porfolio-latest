@@ -81,6 +81,19 @@ test('Back also works after a reload of the case study', async ({ page }) => {
   await expect(link).toBeInViewport();
 });
 
+test('project sites open in a new tab, and case studies in this one', async ({ page }) => {
+  await page.goto('/');
+  const links = await page
+    .locator('#work a[href]')
+    .evaluateAll((all) => all.map((a) => [a.getAttribute('href')!, a.getAttribute('target')]));
+  const outside = links.filter(([href]) => href!.startsWith('http'));
+  const inside = links.filter(([href]) => href!.startsWith('/work/'));
+  expect(outside.length).toBeGreaterThan(0);
+  expect(inside.length).toBeGreaterThan(0);
+  for (const [href, target] of outside) expect(target, href!).toBe('_blank');
+  for (const [href, target] of inside) expect(target, href!).toBeNull();
+});
+
 test('case studies and project anchors open directly', async ({ page }) => {
   await page.goto('/work/gigsecure');
   await expect(page.locator('h1')).toHaveText('GigSecure');

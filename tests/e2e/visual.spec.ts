@@ -27,7 +27,8 @@ const VIEWS = [
     mock: '/index.html',
     hash: '',
     // The mockup says answers survive closing the form, which GigSecure’s do not.
-    hide: '#p-gigsecure .project p',
+    // PrimOO's small letters are smaller than the mockup's, to tell its capitals apart.
+    hide: '#p-gigsecure .project p,#p-primoo h3',
     parts: ['#top', '#work', '.details', '#about', '#contact'],
   },
   { name: 'lost', app: '/nope', mock: '/404.html', hash: '', parts: ['.lost'] },
