@@ -1,3 +1,4 @@
+import { skyLayout } from './clock';
 import { SKY_STOPS, themeAt, type SkyStop } from './palette';
 
 /**
@@ -49,7 +50,7 @@ function light(themeSource: typeof themeAt, stops: SkyStop[]) {
 export type WidthTable = Record<string, Array<[axis: number, ems: number]>>;
 
 /** After the hero markup: sun, clock and lettering where the engine will want them. */
-function pose(widths: WidthTable) {
+function pose(widths: WidthTable, layoutAt: typeof skyLayout) {
   const boot = (window as BootWindow).__lagoon;
   const hero = document.querySelector<HTMLElement>('.hero');
   if (!boot || !hero) return;
@@ -57,13 +58,13 @@ function pose(widths: WidthTable) {
   const wide = innerWidth > 820;
   const H = hero.clientHeight;
   const u = (hour - 5) / 18;
-  const arc = Math.sin(u * Math.PI);
   const x = wide ? 0.595 + 0.305 * u : 0.18 + 0.65 * u;
-  const y = wide ? 0.3 - 0.101 * arc : (H < 760 ? 0.371 : 0.35) - 0.029 * arc;
+  const { y, left, flockRight } = layoutAt(hour, wide, H);
   const orb = document.getElementById('orb')!;
   orb.style.transform = 'translate(' + x * innerWidth + 'px,' + y * H + 'px)';
   orb.classList.toggle('moon', boot.dark);
-  orb.classList.toggle('left', u > (wide ? 0.44 : 0.51));
+  orb.classList.toggle('left', left);
+  orb.classList.toggle('flock-right', flockRight);
   if (boot.dark) orb.querySelector('.instruction span')!.textContent = 'Drag the moon';
   const minutes = Math.round(boot.hour * 60);
   document.querySelector('#clock time')!.textContent =
@@ -116,4 +117,4 @@ function pose(widths: WidthTable) {
 }
 
 export const lightScript = `(${light})(${themeAt},${JSON.stringify(SKY_STOPS)})`;
-export const poseScript = (widths: WidthTable) => `(${pose})(${JSON.stringify(widths)})`;
+export const poseScript = (widths: WidthTable) => `(${pose})(${JSON.stringify(widths)},${skyLayout})`;

@@ -34,7 +34,7 @@ const TRIALS: Record<
   room: {
     chapter: 'Selected work',
     title: 'Operating theatre',
-    rule: 'Law split the GigSecure homepage. Pick two pieces to swap them. Rebuild the screen, starting with the logo at the top left.',
+    rule: 'Law split the GigSecure homepage. Tap two pieces to swap them. Put the logo at the top left.',
     Board: OperatingRoom,
   },
   threads: {
@@ -46,7 +46,7 @@ const TRIALS: Record<
   records: {
     chapter: 'Egghead',
     title: 'Sync the satellites',
-    rule: 'Six minds share a memory. Each tap switches that satellite and the next one. Light all six. York loops back to Shaka.',
+    rule: 'Light all six. Each tap flips two satellites, this one and the next. York loops back to Shaka.',
     Board: Satellites,
   },
   elbaf: {

@@ -38,6 +38,7 @@ const easeInOut = (v: number) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 /
 export function foldNotebook(section: HTMLElement): () => void {
   const facets = $$<SVGPolygonElement>('polygon', section);
   const plane = need<SVGGElement>('.pl', section);
+  const canvas = need<SVGSVGElement>('svg', section);
   const ruled = need<SVGGElement>('.ruled', section);
   const edge = need<SVGPathElement>('.edge', section);
   const before = need('.f-a', section);
@@ -47,6 +48,7 @@ export function foldNotebook(section: HTMLElement): () => void {
   let previous = 0;
   let frame = 0;
   let visible = false;
+  let span = 0;
 
   function draw(dt: number) {
     const box = section.getBoundingClientRect();
@@ -73,7 +75,6 @@ export function foldNotebook(section: HTMLElement): () => void {
     ruled.style.opacity = String(clamp(1 - fold * 4));
     edge.style.opacity = fold > 0.004 ? '0' : '1';
     const wide = isWide();
-    const span = 600 * Math.max(1, innerWidth / innerHeight / (1200 / 520)) + 260;
     const x = fly * span * (wide ? 1.35 : 1.1);
     const y = bob - fly * 250 + Math.sin(fly * 3.1) * 90;
     const angle = -5 * (1 - fold) - fly * 14;
@@ -96,6 +97,9 @@ export function foldNotebook(section: HTMLElement): () => void {
   const wake = () => {
     cancelAnimationFrame(frame);
     previous = 0;
+    // Short screens reserve separate rows for the filenames outside the SVG.
+    const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+    span = 600 * Math.max(1, aspect / (1200 / 520)) + 260;
     draw(0);
     if (visible && !still.get() && !document.hidden) frame = requestAnimationFrame(tick);
   };
@@ -107,7 +111,7 @@ export function foldNotebook(section: HTMLElement): () => void {
   addEventListener('resize', wake);
   document.addEventListener('visibilitychange', wake);
   const off = still.subscribe(wake);
-  draw(0);
+  wake();
   return () => {
     cancelAnimationFrame(frame);
     watcher.disconnect();

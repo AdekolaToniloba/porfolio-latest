@@ -395,6 +395,30 @@ html[data-vt='aether'] #aether .vt {
   bottom: 9vh;
   opacity: 0;
 }
+/* Keep the filenames outside the folding area and below the fixed navigation. */
+@media (max-height: 650px) {
+  .flight-in {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    height: 100svh;
+    padding: 84px 0 5svh;
+  }
+  .flight svg {
+    position: static;
+    grid-row: 2;
+    min-height: 0;
+  }
+  .f-a,
+  .f-b {
+    position: static;
+    margin-inline: var(--gut);
+    font-size: clamp(30px, 10svh, 7vw);
+  }
+  .f-b {
+    grid-row: 3;
+    justify-self: end;
+  }
+}
 .build {
   background: #fff;
   color: #000;

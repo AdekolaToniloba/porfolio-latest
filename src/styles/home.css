@@ -1524,11 +1524,6 @@
   }
 }
 @media (max-width: 365px) and (max-height: 759px) {
-  .flock {
-    top: 34%;
-    left: 15%;
-    width: 66px;
-  }
   .hero-copy .lead {
     font-size: 17px;
   }
@@ -1564,13 +1559,13 @@
     transition: left 1.6s var(--out);
     top: 32%;
   }
-  .hero:has(.orb:not(.left)) .flock {
+  .hero:has(.orb.flock-right) .flock {
     left: 84%;
   }
 }
 @media (max-width: 820px) and (max-height: 759px) {
   .flock {
-    top: 35%;
+    top: 34%;
   }
 }
 
@@ -2350,16 +2345,13 @@
   }
 }
 @media (max-width: 440px) {
-  .hero .flock {
-    top: 35%;
+  .flock {
+    left: 12%;
+    width: 18vw;
+    transition: none;
   }
-  .hero:has(.orb:not(.left)) .flock {
-    left: 82%;
-  }
-}
-@media (max-width: 440px) and (max-height: 740px) {
-  .hero .flock {
-    top: 39%;
+  .hero:has(.orb.flock-right) .flock {
+    left: 88%;
   }
 }
 
@@ -2510,7 +2502,8 @@
     width: min(43vw, 245px);
     padding: 10px 9px 1px 18px;
     right: 2.4vw;
-    bottom: 72px;
+    /* The hero can be taller than the first screen. Keep the action on screen. */
+    bottom: max(72px, 2.4svh + 64px, 100% - 100svh + 22px);
   }
   .hunt-ticket:before {
     width: 9px;
@@ -2540,22 +2533,107 @@
 
 @media (max-width: 370px) {
   .hunt-ticket {
-    right: 1.8vw;
-    width: 40.5vw;
+    right: 2vw;
+    width: 39vw;
     padding: 10px 6px 0 14px;
-    rotate: -1deg;
+    rotate: 0deg;
   }
   .hunt-ticket strong {
     font-size: 16px;
   }
   .ticket-close {
-    right: -8px;
+    right: -6px;
   }
   .hunt-ticket p {
     font-size: 13px;
   }
   .ticket-open span {
     display: none;
+  }
+}
+@media (max-width: 479px) and (max-height: 600px) {
+  .hunt-ticket p {
+    display: none;
+  }
+  .hunt-ticket {
+    padding-top: 13px;
+    width: min(39vw, 165px);
+  }
+  .hunt-ticket strong {
+    display: block;
+    max-width: calc(100% - 25px);
+    font-size: 16px;
+  }
+  .ticket-open span {
+    display: none;
+  }
+}
+@media (max-width: 479px) and (max-height: 530px) {
+  .hunt-ticket {
+    bottom: calc(100% - 100svh + 10px);
+    padding-top: 8px;
+  }
+  .hunt-ticket strong {
+    max-width: none;
+    font-size: 15px;
+  }
+  .hunt-ticket:after {
+    display: none;
+  }
+}
+@media (min-width: 480px) and (max-height: 600px) {
+  .hunt-ticket {
+    width: max-content;
+    padding: 2px 46px 2px 20px;
+    right: var(--gut);
+    rotate: 0deg;
+  }
+  .hunt-ticket p,
+  .hunt-ticket:after {
+    display: none;
+  }
+  .hunt-ticket strong {
+    font-size: 19px;
+    margin-right: 12px;
+  }
+  .ticket-close {
+    top: 2px;
+    right: 0;
+  }
+}
+@media (min-width: 480px) and (max-width: 820px) and (max-height: 600px) {
+  .hero-copy .lead {
+    max-width: 53vw;
+  }
+  .hunt-ticket {
+    top: 78px;
+    bottom: auto;
+    padding: 12px 42px 2px 20px;
+  }
+  .hunt-ticket strong {
+    display: block;
+    margin: 0;
+  }
+}
+@media (min-width: 821px) and (max-height: 600px) {
+  .hunt-ticket {
+    left: var(--gut);
+    top: 252px;
+    bottom: auto;
+  }
+}
+@media (max-height: 450px) {
+  #light {
+    padding: 12px 22px;
+  }
+  #light p {
+    margin-top: 4px;
+  }
+  .hours {
+    margin: 12px 0 4px;
+  }
+  .hours button:before {
+    height: 38px;
   }
 }
 #seal {

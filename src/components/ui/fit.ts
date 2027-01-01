@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react';
  * axis and the advance width in ems, measured once from the shipped font at that axis.
  */
 const LETTERING = {
-  mail: { wdth: 70, ems: 8.958 },
+  mail: { wdth: 70, ems: 9.717 },
   'gigsecure-title': { wdth: 78, ems: 4.64 },
   'aether-title': { wdth: 150, ems: 6.16 },
   'gigsecure-next': { wdth: 78, ems: 4.82 },

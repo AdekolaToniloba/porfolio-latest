@@ -10,7 +10,7 @@ export const site = {
   title: 'Toni Adekola, frontend engineer in Lagos',
   description:
     'Frontend engineer in Lagos. Fintech, Web3 and civic products with real users on the other end.',
-  email: 'atoniloba@gmail.com',
+  email: 'hello@toniadekola.com',
   cv: '/Toni-Adekola-CV.pdf',
   handle: '@atoniloba',
   links: {

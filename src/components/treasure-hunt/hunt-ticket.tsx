@@ -20,7 +20,9 @@ export function HuntTicket() {
       if (!preview && (storage.get(INVITED_KEY) || got.length || clues.length)) return;
       // Never greet a visitor with two notices at once.
       if (document.hidden || scrollY > 45 || dialogOpen() || consentPending.get()) return;
-      setShort(matchMedia('(max-width:740px), (max-height:690px)').matches);
+      const compact = matchMedia('(max-width:740px), (max-height:690px)');
+      setShort(compact.matches);
+      compact.addEventListener('change', (e) => setShort(e.matches), { signal: teardown.signal });
       setShown(true);
       storage.set(INVITED_KEY, 'seen');
     };

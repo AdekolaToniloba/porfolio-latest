@@ -35,10 +35,14 @@ export function forcedHour(): number | null {
 export const orbX = (hour: number, wide: boolean) =>
   wide ? 0.595 + (0.305 * (hour - 5)) / 18 : 0.18 + (0.65 * (hour - 5)) / 18;
 
-export function orbY(hour: number, wide: boolean, heroHeight: number) {
-  const arc = Math.sin(((hour - 5) / 18) * Math.PI);
-  return wide ? 0.3 - 0.101 * arc : (heroHeight < 760 ? 0.371 : 0.35) - 0.029 * arc;
+/** Also inlined by the pre-hydration script. Keep this function self-contained. */
+export function skyLayout(hour: number, wide: boolean, heroHeight: number) {
+  const progress = (hour - 5) / 18;
+  const arc = Math.sin(progress * Math.PI);
+  // A shallower arc clears the actions at noon and the two-line name at either end.
+  const y = wide ? 0.3 - 0.101 * arc : 0.34 - (heroHeight < 760 ? 0.008 : 0.019) * arc;
+  const left = progress > (wide ? 0.44 : 0.51);
+  // In the middle of the arc the birds fit on the side opposite the drag hint.
+  const flockRight = progress > 0.25 && progress < 0.75 ? left : !left;
+  return { y, left, flockRight };
 }
-
-/** Which side of the disc the handwritten hint sits on. */
-export const hintOnLeft = (hour: number, wide: boolean) => (hour - 5) / 18 > (wide ? 0.44 : 0.51);

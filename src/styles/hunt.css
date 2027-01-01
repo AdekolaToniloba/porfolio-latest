@@ -542,7 +542,11 @@
 #board .on {
   background: #ffcc36;
 }
-#board.elbaf,
+#board.elbaf {
+  /* The closest forks are 23% apart. Leave space between 44px targets. */
+  width: min(100%, clamp(224px, 39svh, 310px));
+  aspect-ratio: 1;
+}
 #board.seal {
   width: min(100%, 310px, 39svh);
   aspect-ratio: 1;
@@ -833,7 +837,8 @@
   font-size: clamp(12px, 3vw, 20px);
 }
 #board.room button[aria-pressed='true'] {
-  transform: translateY(-8px);
+  transform: scale(0.94);
+  outline-offset: -2px;
 }
 #board.room button {
   transition: transform 0.22s var(--out);
@@ -1010,6 +1015,103 @@ body:has(#passage[open]) .toast {
 #trial[data-scene='seal'] #result {
   min-height: 1.4em;
   text-align: center;
+}
+@media (max-height: 720px) {
+  #trial {
+    max-height: calc(100svh - 28px);
+    padding: 12px 16px;
+  }
+  #trial #chapter {
+    line-height: 44px;
+  }
+  #trial h2 {
+    margin: 0 0 8px;
+    font-size: clamp(30px, 5vw, 38px);
+  }
+  #trial p {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  #board {
+    margin: 12px auto;
+  }
+  #board.room {
+    width: min(100%, 50svh);
+  }
+  #result {
+    margin-top: 4px;
+  }
+}
+
+/* In landscape the instructions and the entire board can sit side by side. */
+@media (min-width: 480px) and (max-height: 600px) {
+  #trial[open] {
+    display: grid;
+    width: min(800px, 100vw - 28px);
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'chapter board'
+      'title   board'
+      'rule    board'
+      'result  board'
+      'skip    board';
+    column-gap: clamp(12px, 3vw, 28px);
+    align-content: safe center;
+  }
+  #chapter,
+  #trial form {
+    grid-area: chapter;
+  }
+  #trial #chapter {
+    justify-self: start;
+    max-width: calc(100% - 50px);
+    line-height: 1.2;
+    padding-top: 12px;
+  }
+  #trial form {
+    justify-self: end;
+    align-self: start;
+  }
+  #trial h2 {
+    grid-area: title;
+  }
+  #rule {
+    grid-area: rule;
+  }
+  #result {
+    grid-area: result;
+  }
+  #skip-seal {
+    grid-area: skip;
+  }
+  #board {
+    grid-area: board;
+    align-self: center;
+    width: 100%;
+    margin-block: 0;
+  }
+  #board.elbaf,
+  #board.seal {
+    width: min(100%, clamp(224px, 100svh - 76px, 310px));
+  }
+  #board.room {
+    width: min(100%, 100svh);
+  }
+  #board.records {
+    gap: 6px;
+  }
+  @media (max-width: 520px) {
+    #board.records {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    #board.records button {
+      padding-block: 9px;
+    }
+  }
+  #board.records button {
+    font-size: clamp(12px, 2.25vw, 16px);
+  }
 }
 #board.seal .on {
   color: #fff8df;
